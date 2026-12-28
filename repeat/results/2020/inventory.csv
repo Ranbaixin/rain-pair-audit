@@ -1,0 +1,7 @@
+department,start,check,rows,ids,absent_keys,duplicate_rows,with_est,both_values,eligible_with_est,absent_or_negative,q9,q2,partial,eligible_q0,eligible_q1,eligible_zero,changed_location,complete,stable,roster,equal_vectors,monthly_colocations
+29,2020,original,1628,36,532,0,4,2,0,241,3,0,5,0,1379,0,0,16,16,16,0,0
+67,2020,original,1317,29,423,0,6,4,0,2,8,0,6,0,1301,0,0,16,16,16,0,0
+74,2020,original,3531,76,1029,0,9,3,0,458,46,0,223,0,2804,0,0,31,31,31,0,0
+83,2020,original,2129,38,151,0,4,3,0,106,5,0,13,0,2005,9,0,27,27,27,0,0
+974,2020,original,4422,80,378,0,6,6,3,41,21,10,19,0,4331,25,0,54,54,54,0,0
+974,2020,no_est,4422,80,378,0,6,6,3,41,21,10,19,0,4328,25,0,53,53,53,0,0

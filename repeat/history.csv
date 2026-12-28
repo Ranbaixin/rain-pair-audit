@@ -1,0 +1,6 @@
+department,file,first_byte,bytes,sha256,projection_sha256,url
+29,29.part,56819521,1996069,1d518f7f6fa03d2f0053278824f07fb0d01041260d8fe6a23963493fd2960c7f,5e146e0dc9456f96e89ae12a638f59ca234732f02e8347ceafd3dbbe28d5d47d,https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/METADONNEES_STATION/fiches.json
+67,67.part,130504668,1686789,8ced61b3f84214797cc9917d3825e26704b933091d0104c27ed7c57614c86968,8d58635e78b52f66237cf26a32d59f5d6a93ef01a5ea8029017ff96a7964ac06,https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/METADONNEES_STATION/fiches.json
+74,74.part,151350210,5177914,12d771b8762a6df8f24d9c7d03d2564b0f66de791d6ce942de0ed853100bd7c6,df431c9ddb13becc6ba38702284ea6e2bcbe84b7e69d5ec9fec764671cc56ffb,https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/METADONNEES_STATION/fiches.json
+83,83.part,167595853,2331198,290590dde784221fc7be27a29eb70c5fb5d9b6ff18fe74a740decc4b40d41157,bf49c25c82527e2b438d8f0ec2ec478bc62f820503104ec47e986958d3b56fb4,https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/METADONNEES_STATION/fiches.json
+974,974.part,188385668,3151900,97f552c546015975c159a0f048af80afee1f76b530ebf2eb3b92d981b79ee9c2,92e94a32eed48e1cd9198a86bef9b21d1602c083ed73a8b633bf3b68808fce51,https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/METADONNEES_STATION/fiches.json

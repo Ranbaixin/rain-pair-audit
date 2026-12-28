@@ -1,0 +1,5 @@
+name,bytes,sha256,url
+rainfall.arff,400774,8acdc159b12a381f0c90a10bb0db47a5585c56992c725c80f610ceb3cbc88e4a,https://openml.org/data/v1/download/21230844/rainfall_bangladesh.arff
+splits-168889.arff,2553093,111f11fc244704b29b0935f5973e10add7f0c3de5c47b8e8087df1c73508533e,https://openml.org//api_splits/get/168889/Task_168889_splits.arff
+stations.pdf,16169262,664315d3c565a508e8bfba05969e19f3f48a45638cf996b031e8a3841ae9d752,https://presite.bmd.gov.bd/file/2024/02/27/pdf/162368.pdf
+isd-history.csv,2914601,1994747ab4af1b97e63adb434b4d0d022f2daee76f0c144ea9ab46be2d906604,https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv

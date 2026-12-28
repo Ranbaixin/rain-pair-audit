@@ -1,0 +1,184 @@
+[
+  {
+    "author": "Ran Baixin",
+    "checks": {
+      "mean_absolute_error": {
+        "available_folds": 10,
+        "consistent_with": [
+          "pooled",
+          "weighted_mean_of_folds"
+        ],
+        "mean_of_folds": 102.02001198499167,
+        "pooled": 102.01979220997337,
+        "score": 102.01979220997116,
+        "weighted_mean_of_folds": 102.01979220997337
+      },
+      "root_mean_squared_error": {
+        "available_folds": 10,
+        "consistent_with": [
+          "pooled"
+        ],
+        "mean_of_folds": 167.92125641238175,
+        "pooled": 168.17389392794684,
+        "score": 168.17389392794766,
+        "weighted_mean_of_folds": 167.92095911783696
+      }
+    },
+    "dataset": 41539,
+    "evaluated": true,
+    "flow_id": 126642,
+    "key": "month",
+    "links": {
+      "description": "https://openml.org/data/download/22128439/description.xml",
+      "predictions": "https://openml.org/data/download/22128440/predictions.arff",
+      "run": "https://www.openml.org/api/v1/json/run/10596377",
+      "score": "https://www.openml.org/api/v1/json/evaluation/list/function/mean_absolute_error/run/10596377"
+    },
+    "metric": "mean_absolute_error",
+    "n": 16755,
+    "pooled": {
+      "mae": 102.01979220997337,
+      "n": 16755,
+      "rmse": 168.17389392794684
+    },
+    "run_id": 10596377,
+    "run_url": "https://www.openml.org/r/10596377",
+    "selected": [
+      [
+        2
+      ]
+    ],
+    "setup_id": 8306822,
+    "sha256": {
+      "description": "23239cbec24e270859539ad6be45edfe9f50f6113bf6be67986cbef6a4c877d2",
+      "predictions": "719a294d492c4d970b7bd451b60f1eb38beaa36de757356bbeb794d32e6ddcf0"
+    },
+    "tag": "rain",
+    "task": 168889,
+    "upload_time": "2026-12-28 10:47:50",
+    "uploader_id": 60176,
+    "value": 102.01979220997116
+  },
+  {
+    "author": "Ran Baixin",
+    "checks": {
+      "mean_absolute_error": {
+        "available_folds": 10,
+        "consistent_with": [
+          "pooled",
+          "weighted_mean_of_folds"
+        ],
+        "mean_of_folds": 85.6552692129732,
+        "pooled": 85.65541657604415,
+        "score": 85.65541657604437,
+        "weighted_mean_of_folds": 85.65541657604415
+      },
+      "root_mean_squared_error": {
+        "available_folds": 10,
+        "consistent_with": [
+          "pooled"
+        ],
+        "mean_of_folds": 139.7987871144249,
+        "pooled": 140.08192502537875,
+        "score": 140.0819250253795,
+        "weighted_mean_of_folds": 139.79876662370287
+      }
+    },
+    "dataset": 41539,
+    "evaluated": true,
+    "flow_id": 126642,
+    "key": "station_month",
+    "links": {
+      "description": "https://openml.org/data/download/22128445/description.xml",
+      "predictions": "https://openml.org/data/download/22128446/predictions.arff",
+      "run": "https://www.openml.org/api/v1/json/run/10596380",
+      "score": "https://www.openml.org/api/v1/json/evaluation/list/function/mean_absolute_error/run/10596380"
+    },
+    "metric": "mean_absolute_error",
+    "n": 16755,
+    "pooled": {
+      "mae": 85.65541657604415,
+      "n": 16755,
+      "rmse": 140.08192502537875
+    },
+    "run_id": 10596380,
+    "run_url": "https://www.openml.org/r/10596380",
+    "selected": [
+      [
+        1,
+        2
+      ]
+    ],
+    "setup_id": 8306825,
+    "sha256": {
+      "description": "1fc827652a09bf059253b868f47ba4962356b52a53f7e2306b394b75f498968c",
+      "predictions": "6e93c431f4a0b4cac298ea7afed48f5c475b614fbfa9284cff11097c508e367a"
+    },
+    "tag": "rain",
+    "task": 168889,
+    "upload_time": "2026-12-28 10:50:58",
+    "uploader_id": 60176,
+    "value": 85.65541657604437
+  },
+  {
+    "author": "Ran Baixin",
+    "checks": {
+      "mean_absolute_error": {
+        "available_folds": 10,
+        "consistent_with": [
+          "pooled",
+          "weighted_mean_of_folds"
+        ],
+        "mean_of_folds": 87.17803195113899,
+        "pooled": 87.17786826120623,
+        "score": 87.17786826120661,
+        "weighted_mean_of_folds": 87.17786826120623
+      },
+      "root_mean_squared_error": {
+        "available_folds": 10,
+        "consistent_with": [
+          "pooled"
+        ],
+        "mean_of_folds": 152.66791173973866,
+        "pooled": 152.8344830969688,
+        "score": 152.83448309696837,
+        "weighted_mean_of_folds": 152.66747788722057
+      }
+    },
+    "dataset": 41539,
+    "evaluated": true,
+    "flow_id": 126642,
+    "key": "date",
+    "links": {
+      "description": "https://openml.org/data/download/22128451/description.xml",
+      "predictions": "https://openml.org/data/download/22128452/predictions.arff",
+      "run": "https://www.openml.org/api/v1/json/run/10596383",
+      "score": "https://www.openml.org/api/v1/json/evaluation/list/function/mean_absolute_error/run/10596383"
+    },
+    "metric": "mean_absolute_error",
+    "n": 16755,
+    "pooled": {
+      "mae": 87.17786826120623,
+      "n": 16755,
+      "rmse": 152.8344830969688
+    },
+    "run_id": 10596383,
+    "run_url": "https://www.openml.org/r/10596383",
+    "selected": [
+      [
+        0,
+        2
+      ]
+    ],
+    "setup_id": 8306828,
+    "sha256": {
+      "description": "b5f911c720543dc6134deb0ae47c38a2385ac184d0efed519baca87ba5b454ea",
+      "predictions": "50743c37a18fc72df8c029c802558bae150cd518a388a950dc2fb122ed41eae4"
+    },
+    "tag": "rain",
+    "task": 168889,
+    "upload_time": "2026-12-28 10:53:45",
+    "uploader_id": 60176,
+    "value": 87.17786826120661
+  }
+]

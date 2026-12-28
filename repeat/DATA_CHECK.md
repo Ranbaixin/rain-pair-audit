@@ -1,0 +1,7 @@
+# Data checks before any prediction
+
+After locking [PLAN.md](PLAN.md), we downloaded the primary files. Inspection of 2010–2024 records found four months with a nonempty RR_ME alongside a complete RR series passing the primary gate, all in 974. The source distinguishes reported RR from RR_ME. Preserve the main gate and repeat the full and rolling four-donor comparison discarding any record with an estimate field. This is an additional quality sensitivity, confined to 974 as the other departments have no such eligible records. Check exact co-location before and after eligibility, changing coordinates and altitude, and identical full precipitation series.
+
+For the spatial groups use sorted lexicographic station number to break exact component ties. Groups 1 and 2 are the lower longitude half, groups 3 and 4 the higher half. Within each, odd numbers refer to lower latitudes. Coordinates are degrees with south and west negative. Count all and mutual pairs for rolling past-only results as well as site and pair-month coverage. All main quantities retain the denominators specified in the locked protocol.
+
+Archive downloads occur in December 2026. Provider responses can change after corrections and annual file renaming. Accept a revised container only if a hash of every 2010–2024 source record projected to the nine fields used in this test agrees exactly, including duplicates and missing fields. The alternative check does not require unchanged compression or identical weather entries before 2010. Records need not retain their original order.

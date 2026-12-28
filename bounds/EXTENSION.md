@@ -1,0 +1,7 @@
+# Removing the label-order choice
+
+After the planned run, the difference between the main geographic endpoints was small. This raised a design question. Multiplying station indices by modular units preserves each pair count but the sets of four additional sites can depend on the original label order. The following check was added after that observation.
+
+Use **every** six-site subset once on the 33-site 2012–2015 and 32-site 2016 rosters for the simultaneous four-neighbor model. Retain one balanced assignment law per block across all dates of a period. Calculate sharp bounds for order and shortfall and compare them with the original two matched-marginal controls. Recalculate the original weighted design by a different method to test the shortcut. Only an aggregate table will be retained. Repeated blocks and station pairs cannot be treated as independent replications.
+
+For one scored pair, compare the score when two distinct additional sites are omitted with the sum of the two separate omission changes. This interaction is zero unless the omissions affect both predictions. All terms that depend on just one omission have fixed expectations. In a six-site block a specified assignment of two distinct outside partners identifies exactly one of the 15 partitions. It suffices to accumulate the nonzero interactions by quadruple of labels. Check this integer computation against direct scoring on the smaller design.

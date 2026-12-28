@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Source SHA-256 3ef820ac9f76e6f5353034d41244210864c359c345b64712453d2c9bd44d28c4
+'Paired.rank_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.distinct_credit' depends on axioms: [propext, Quot.sound]
+'Paired.potentials' depends on axioms: [propext, Quot.sound]
+'Paired.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.score_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.reverse' depends on axioms: [propext, Quot.sound]
+'Paired.opposite' depends on axioms: [propext, Quot.sound]
+'Paired.half_cap' depends on axioms: [propext, Quot.sound]
+'Paired.shortfall' depends on axioms: [propext, Quot.sound]
+'Paired.inactive' depends on axioms: [propext, Quot.sound]
+Axiom reports checked 12
+Kernel replay passed.

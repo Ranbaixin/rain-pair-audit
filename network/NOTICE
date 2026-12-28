@@ -1,0 +1,26 @@
+When two stations are missing
+Ran Baixin, 2026, with OpenAI Codex (GPT-6).
+Codex assisted with source review, design, proofs, experiments,
+independent verification, visualization and writing.
+
+Original software is under Apache-2.0. Original text, aggregate
+analyses and figures are under CC BY 4.0. Upstream terms remain in force.
+
+Rainfall input
+Yousuf Zaman, rainfall_bangladesh, OpenML dataset 41539, version 3.
+https://www.openml.org/d/41539
+The public record labels this dataset CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+Official reference splits from https://www.openml.org/t/168889
+
+Station metadata
+Rashid et al., Changing Climate of Bangladesh, METreport 04/2024,
+Table 1.1. Bangladesh Meteorological Department and Norwegian
+Meteorological Institute. NOAA NCEI, Integrated Surface Database
+station history. See SOURCES.md for original links and limitations.
+
+We linked station labels to public station numbers, reconstructed
+calendar groups, evaluated alternative holdouts, derived the finite
+comparisons and aggregated the results. No rainfall rows, individual
+predictions, raw station coordinates, source documents or split files
+are included. No endorsement or external review is implied.

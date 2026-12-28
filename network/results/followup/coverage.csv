@@ -1,0 +1,2 @@
+total_rows,keys,double_keys,quadruple_keys,unique_full_years,repeated_annual_profiles,station_years,site_labels,sites_with_calendar_gaps,n_zero,n_99,n_999,n_9999,negative,maximum,last_year_sites
+16755,16736,16,1,1391,0,1395,33,17,2867,30,0,0,0,3001,32

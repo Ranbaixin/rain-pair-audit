@@ -1,0 +1,1298 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two missing precipitation stations</title><style>
+
+*{box-sizing:border-box}
+body{margin:0;background:#fbf9f3;color:#182d3a;font:16px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:clamp(1rem,4vw,3.5rem)}
+h1{font:normal clamp(2.1rem,5.2vw,4rem)/1.05 Georgia,serif;margin:1rem 0;letter-spacing:-.04em}
+h2{font:normal 1.6rem Georgia,serif}
+header{border-top:3px solid #193b4c;padding-top:1.2rem}
+small,.meta{font-size:.81rem;line-height:1.35;color:#516775}
+.meta{font-weight:bold;text-transform:uppercase;letter-spacing:.09em}
+p{max-width:54rem;margin:.6rem 0 1.2rem}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{display:inline-block;border:1px solid #b5c6c5;color:#314f58;background:white;padding:.44rem .78rem;margin:.15rem .1rem .15rem 0;cursor:pointer;font-size:.9rem;border-radius:.22rem}
+label:hover{background:#e7f3f2}
+input:focus-visible+label{outline:3px solid #ba5b15;outline-offset:2px}
+input:checked+label{color:white;background:#134958;border-color:#134958}
+h3{font-size:.76rem;color:#5d6d70;margin:.65rem 0 .12rem;letter-spacing:.03em}
+section{display:none;padding-top:.5rem}
+.table{overflow:auto;background:white;border:1px solid #c9d6d5;border-radius:.28rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{white-space:nowrap;text-align:right;padding:.57rem .65rem;border-bottom:1px solid #e5ebe9}
+th:first-child,td:first-child{text-align:left}
+thead{background:#eff4f2}
+tr:last-child td{border:0}
+.best{color:#005b54;font-weight:700}
+.ruler{display:grid;grid-template-columns:7.4rem 1fr 5rem;align-items:center;gap:.6rem;font-size:.9rem;margin:.5rem 0}
+.ruler strong{text-align:right}
+.bar{height:1rem;background:#e3e9e4}
+.bar i{display:block;height:100%;background:#247e7b}
+footer{padding-top:1rem;margin-top:2rem;border-top:1px solid #94a6a5}
+@media(max-width:520px){.ruler{font-size:.8rem;grid-template-columns:5.6rem 1fr 4rem}.meta{font-size:.71rem}}
+
+#p2020:checked~#gall:checked~#asame:checked~#v2020allsame{display:block}
+#p2020:checked~#gall:checked~#aprior:checked~#v2020allprior{display:block}
+#p2020:checked~#gall:checked~#arolling:checked~#v2020allrolling{display:block}
+#p2020:checked~#gall:checked~#aswap:checked~#v2020allswap{display:block}
+#p2020:checked~#gmutual:checked~#asame:checked~#v2020mutualsame{display:block}
+#p2020:checked~#gmutual:checked~#aprior:checked~#v2020mutualprior{display:block}
+#p2020:checked~#gmutual:checked~#arolling:checked~#v2020mutualrolling{display:block}
+#p2020:checked~#gmutual:checked~#aswap:checked~#v2020mutualswap{display:block}
+#p2015:checked~#gall:checked~#asame:checked~#v2015allsame{display:block}
+#p2015:checked~#gall:checked~#aprior:checked~#v2015allprior{display:block}
+#p2015:checked~#gall:checked~#arolling:checked~#v2015allrolling{display:block}
+#p2015:checked~#gall:checked~#aswap:checked~#v2015allswap{display:block}
+#p2015:checked~#gmutual:checked~#asame:checked~#v2015mutualsame{display:block}
+#p2015:checked~#gmutual:checked~#aprior:checked~#v2015mutualprior{display:block}
+#p2015:checked~#gmutual:checked~#arolling:checked~#v2015mutualrolling{display:block}
+#p2015:checked~#gmutual:checked~#aswap:checked~#v2015mutualswap{display:block}
+#p2010:checked~#gall:checked~#asame:checked~#v2010allsame{display:block}
+#p2010:checked~#gall:checked~#aprior:checked~#v2010allprior{display:block}
+#p2010:checked~#gall:checked~#arolling:checked~#v2010allrolling{display:block}
+#p2010:checked~#gall:checked~#aswap:checked~#v2010allswap{display:block}
+#p2010:checked~#gmutual:checked~#asame:checked~#v2010mutualsame{display:block}
+#p2010:checked~#gmutual:checked~#aprior:checked~#v2010mutualprior{display:block}
+#p2010:checked~#gmutual:checked~#arolling:checked~#v2010mutualrolling{display:block}
+#p2010:checked~#gmutual:checked~#aswap:checked~#v2010mutualswap{display:block}
+</style><main><header><div class="meta">B23 · Independent replication in France</div>
+<h1>Which station received more precipitation?</h1>
+<p>Two estimates can be more accurate individually yet worse as a pair. Compare predictions that hide each station separately with predictions that hide both. Each estimate uses its four closest available neighbours.</p></header>
+<h3>Target years</h3>
+<input type="radio" name="p" id="p2020" checked><label for="p2020">2021–24</label>
+<input type="radio" name="p" id="p2015"><label for="p2015">2016–19</label>
+<input type="radio" name="p" id="p2010"><label for="p2010">2011–14</label>
+<h3>Station pairs</h3>
+<input type="radio" name="g" id="gall" checked><label for="gall">All pairs</label>
+<input type="radio" name="g" id="gmutual"><label for="gmutual">Mutual neighbours</label>
+<h3>Information available</h3>
+<input type="radio" name="a" id="asame" checked><label for="asame">Same month</label>
+<input type="radio" name="a" id="aprior"><label for="aprior">12 months earlier</label>
+<input type="radio" name="a" id="arolling"><label for="arolling">Earlier network</label>
+<input type="radio" name="a" id="aswap"><label for="aswap">Third station</label>
+<section id="v2020allsame"><h2>2021–24 · All pairs · Same month</h2><p>Each estimate can use observations from the same month. The matched panel fixes the eligible stations.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:19.959385%"></i></span><strong>+5.99</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:13.050287%"></i></span><strong>+3.92</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:5.995634%"></i></span><strong>+1.80</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:9.616533%"></i></span><strong>+2.88</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:4.278423%"></i></span><strong>+1.28</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>5,745</td>
+<td class="best">16.55</td>
+<td>16.65</td>
+<td>62.68</td>
+<td class="best">68.67</td>
+<td>7.55</td>
+<td class="best">5.87</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>5,747</td>
+<td class="best">13.10</td>
+<td>13.79</td>
+<td>73.59</td>
+<td class="best">77.50</td>
+<td>4.25</td>
+<td class="best">3.30</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>22,294</td>
+<td class="best">21.04</td>
+<td>21.15</td>
+<td>70.27</td>
+<td class="best">72.06</td>
+<td>7.63</td>
+<td class="best">7.06</td>
+</tr>
+<tr><td>Var</td><td>16,742</td>
+<td class="best">12.38</td>
+<td>12.50</td>
+<td>71.23</td>
+<td class="best">74.12</td>
+<td>4.88</td>
+<td class="best">4.05</td>
+</tr>
+<tr><td>La Réunion</td><td>68,639</td>
+<td class="best">75.29</td>
+<td>75.56</td>
+<td>80.09</td>
+<td class="best">81.37</td>
+<td>17.38</td>
+<td class="best">15.41</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2020allprior"><h2>2021–24 · All pairs · 12 months earlier</h2><p>Use the previous year’s same calendar month on the matched panel. The roster reflects full-window availability.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:11.140122%"></i></span><strong>+3.34</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:3.480077%"></i></span><strong>+1.04</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:3.050148%"></i></span><strong>+0.92</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:1.831721%"></i></span><strong>+0.55</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:2.690404%"></i></span><strong>+0.81</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>5,745</td>
+<td>48.82</td>
+<td class="best">48.81</td>
+<td>56.19</td>
+<td class="best">59.53</td>
+<td>10.34</td>
+<td class="best">9.33</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>5,747</td>
+<td class="best">54.28</td>
+<td>54.46</td>
+<td>66.02</td>
+<td class="best">67.06</td>
+<td>7.62</td>
+<td class="best">7.16</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>22,294</td>
+<td class="best">76.89</td>
+<td>76.92</td>
+<td>60.79</td>
+<td class="best">61.71</td>
+<td>12.57</td>
+<td class="best">12.26</td>
+</tr>
+<tr><td>Var</td><td>16,742</td>
+<td class="best">45.98</td>
+<td>45.99</td>
+<td>54.45</td>
+<td class="best">55.00</td>
+<td>10.84</td>
+<td class="best">10.69</td>
+</tr>
+<tr><td>La Réunion</td><td>68,639</td>
+<td class="best">171.27</td>
+<td>171.30</td>
+<td>70.02</td>
+<td class="best">70.83</td>
+<td>41.60</td>
+<td class="best">40.44</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2020allrolling"><h2>2021–24 · All pairs · Earlier network</h2><p>Construct the entire donor network twelve months earlier. Restrict scoring to targets with a current observation and matching catalog location.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:4.201239%"></i></span><strong>+1.26</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:5.335041%"></i></span><strong>+1.60</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:1.910240%"></i></span><strong>+0.57</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:1.258481%"></i></span><strong>+0.38</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:1.747584%"></i></span><strong>+0.52</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>9,521</td>
+<td>52.53</td>
+<td class="best">52.49</td>
+<td>58.32</td>
+<td class="best">59.58</td>
+<td>9.64</td>
+<td class="best">9.17</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>9,372</td>
+<td class="best">54.40</td>
+<td>54.47</td>
+<td>64.00</td>
+<td class="best">65.60</td>
+<td>7.96</td>
+<td class="best">7.48</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>47,289</td>
+<td class="best">80.98</td>
+<td>81.00</td>
+<td>64.79</td>
+<td class="best">65.37</td>
+<td>10.62</td>
+<td class="best">10.40</td>
+</tr>
+<tr><td>Var</td><td>24,368</td>
+<td class="best">46.31</td>
+<td>46.32</td>
+<td>54.62</td>
+<td class="best">55.00</td>
+<td>11.23</td>
+<td class="best">11.13</td>
+</tr>
+<tr><td>La Réunion</td><td>117,877</td>
+<td class="best">151.81</td>
+<td>151.82</td>
+<td>71.38</td>
+<td class="best">71.91</td>
+<td>33.50</td>
+<td class="best">32.72</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2020allswap"><h2>2021–24 · All pairs · Third station</h2><p>Drop the same third site from each separate estimate, then average over every such site. Point errors agree for all pairs, with no such guarantee for a subgroup.</p>
+<h3>Joint advantage in correct ordering, percentage points over exchange estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:22.653239%"></i></span><strong>+6.80</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:16.936373%"></i></span><strong>+5.08</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:6.646291%"></i></span><strong>+1.99</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:10.950504%"></i></span><strong>+3.29</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:4.774048%"></i></span><strong>+1.43</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>5,745</td>
+<td>16.65</td>
+<td>16.65</td>
+<td>61.87</td>
+<td class="best">68.67</td>
+<td>7.88</td>
+<td class="best">5.87</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>5,747</td>
+<td>13.79</td>
+<td>13.79</td>
+<td>72.42</td>
+<td class="best">77.50</td>
+<td>4.70</td>
+<td class="best">3.30</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>22,294</td>
+<td>21.15</td>
+<td>21.15</td>
+<td>70.07</td>
+<td class="best">72.06</td>
+<td>7.72</td>
+<td class="best">7.06</td>
+</tr>
+<tr><td>Var</td><td>16,742</td>
+<td>12.50</td>
+<td>12.50</td>
+<td>70.83</td>
+<td class="best">74.12</td>
+<td>4.98</td>
+<td class="best">4.05</td>
+</tr>
+<tr><td>La Réunion</td><td>68,639</td>
+<td>75.56</td>
+<td>75.56</td>
+<td>79.94</td>
+<td class="best">81.37</td>
+<td>17.58</td>
+<td class="best">15.41</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2020mutualsame"><h2>2021–24 · Mutual neighbours · Same month</h2><p>Each estimate can use observations from the same month. The matched panel fixes the eligible stations.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:79.365079%"></i></span><strong>+23.81</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:53.576600%"></i></span><strong>+16.07</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:50.539466%"></i></span><strong>+15.16</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:70.261438%"></i></span><strong>+21.08</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:65.822156%"></i></span><strong>+19.75</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>1,344</td>
+<td class="best">16.21</td>
+<td>16.86</td>
+<td>45.46</td>
+<td class="best">69.27</td>
+<td>11.80</td>
+<td class="best">5.06</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,151</td>
+<td class="best">13.31</td>
+<td>16.61</td>
+<td>50.65</td>
+<td class="best">66.72</td>
+<td>8.20</td>
+<td class="best">4.48</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>2,348</td>
+<td class="best">19.70</td>
+<td>20.64</td>
+<td>44.12</td>
+<td class="best">59.28</td>
+<td>14.29</td>
+<td class="best">10.01</td>
+</tr>
+<tr><td>Var</td><td>2,040</td>
+<td class="best">12.25</td>
+<td>13.17</td>
+<td>44.80</td>
+<td class="best">65.88</td>
+<td>10.28</td>
+<td class="best">4.56</td>
+</tr>
+<tr><td>La Réunion</td><td>4,026</td>
+<td class="best">71.16</td>
+<td>75.62</td>
+<td>44.26</td>
+<td class="best">64.01</td>
+<td>56.88</td>
+<td class="best">28.73</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2020mutualprior"><h2>2021–24 · Mutual neighbours · 12 months earlier</h2><p>Use the previous year’s same calendar month on the matched panel. The roster reflects full-window availability.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:42.410714%"></i></span><strong>+12.72</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:12.163336%"></i></span><strong>+3.65</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:25.837592%"></i></span><strong>+7.75</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:14.542484%"></i></span><strong>+4.36</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:41.231992%"></i></span><strong>+12.37</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>1,344</td>
+<td class="best">48.71</td>
+<td>48.80</td>
+<td>50.74</td>
+<td class="best">63.47</td>
+<td>10.39</td>
+<td class="best">6.61</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,151</td>
+<td class="best">54.69</td>
+<td>55.66</td>
+<td>55.78</td>
+<td class="best">59.43</td>
+<td>8.00</td>
+<td class="best">6.39</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>2,348</td>
+<td class="best">76.17</td>
+<td>76.39</td>
+<td>47.53</td>
+<td class="best">55.28</td>
+<td>14.36</td>
+<td class="best">11.95</td>
+</tr>
+<tr><td>Var</td><td>2,040</td>
+<td class="best">45.77</td>
+<td>45.88</td>
+<td>49.26</td>
+<td class="best">53.63</td>
+<td>8.69</td>
+<td class="best">7.54</td>
+</tr>
+<tr><td>La Réunion</td><td>4,026</td>
+<td class="best">173.47</td>
+<td>174.09</td>
+<td>45.43</td>
+<td class="best">57.80</td>
+<td>58.16</td>
+<td class="best">41.08</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2020mutualrolling"><h2>2021–24 · Mutual neighbours · Earlier network</h2><p>Construct the entire donor network twelve months earlier. Restrict scoring to targets with a current observation and matching catalog location.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:29.797980%"></i></span><strong>+8.94</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:37.581699%"></i></span><strong>+11.27</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:27.073269%"></i></span><strong>+8.12</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:13.377926%"></i></span><strong>+4.01</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:37.356322%"></i></span><strong>+11.21</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>1,320</td>
+<td>52.54</td>
+<td class="best">52.22</td>
+<td>49.47</td>
+<td class="best">58.41</td>
+<td>12.19</td>
+<td class="best">8.80</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,224</td>
+<td class="best">54.44</td>
+<td>55.17</td>
+<td>52.61</td>
+<td class="best">63.89</td>
+<td>8.47</td>
+<td class="best">5.31</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>3,312</td>
+<td class="best">79.90</td>
+<td>80.19</td>
+<td>47.07</td>
+<td class="best">55.19</td>
+<td>13.75</td>
+<td class="best">10.56</td>
+</tr>
+<tr><td>Var</td><td>2,392</td>
+<td class="best">46.77</td>
+<td>46.91</td>
+<td>50.21</td>
+<td class="best">54.22</td>
+<td>8.71</td>
+<td class="best">7.71</td>
+</tr>
+<tr><td>La Réunion</td><td>5,336</td>
+<td class="best">155.05</td>
+<td>155.21</td>
+<td>51.35</td>
+<td class="best">62.56</td>
+<td>45.78</td>
+<td class="best">29.43</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2020mutualswap"><h2>2021–24 · Mutual neighbours · Third station</h2><p>Drop the same third site from each separate estimate, then average over every such site. Point errors agree for all pairs, with no such guarantee for a subgroup.</p>
+<h3>Joint advantage in correct ordering, percentage points over exchange estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:85.955215%"></i></span><strong>+25.79</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:58.975632%"></i></span><strong>+17.69</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:52.345846%"></i></span><strong>+15.70</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:73.071895%"></i></span><strong>+21.92</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:67.073637%"></i></span><strong>+20.12</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>1,344</td>
+<td class="best">16.29</td>
+<td>16.86</td>
+<td>43.48</td>
+<td class="best">69.27</td>
+<td>12.34</td>
+<td class="best">5.06</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,151</td>
+<td class="best">13.78</td>
+<td>16.61</td>
+<td>49.03</td>
+<td class="best">66.72</td>
+<td>8.74</td>
+<td class="best">4.48</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>2,348</td>
+<td class="best">19.81</td>
+<td>20.64</td>
+<td>43.58</td>
+<td class="best">59.28</td>
+<td>14.58</td>
+<td class="best">10.01</td>
+</tr>
+<tr><td>Var</td><td>2,040</td>
+<td class="best">12.32</td>
+<td>13.17</td>
+<td>43.96</td>
+<td class="best">65.88</td>
+<td>10.48</td>
+<td class="best">4.56</td>
+</tr>
+<tr><td>La Réunion</td><td>4,026</td>
+<td class="best">71.35</td>
+<td>75.62</td>
+<td>43.89</td>
+<td class="best">64.01</td>
+<td>57.40</td>
+<td class="best">28.73</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2015allsame"><h2>2016–19 · All pairs · Same month</h2><p>Each estimate can use observations from the same month. The matched panel fixes the eligible stations.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:8.638966%"></i></span><strong>+2.59</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:13.722478%"></i></span><strong>+4.12</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:5.360362%"></i></span><strong>+1.61</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:9.221557%"></i></span><strong>+2.77</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:3.061063%"></i></span><strong>+0.92</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>16,823</td>
+<td class="best">13.43</td>
+<td>13.52</td>
+<td>67.56</td>
+<td class="best">70.15</td>
+<td>5.42</td>
+<td class="best">4.79</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>6,510</td>
+<td class="best">13.97</td>
+<td>14.19</td>
+<td>69.85</td>
+<td class="best">73.96</td>
+<td>5.11</td>
+<td class="best">4.12</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>35,321</td>
+<td class="best">17.14</td>
+<td>17.31</td>
+<td>73.83</td>
+<td class="best">75.44</td>
+<td>5.69</td>
+<td class="best">5.23</td>
+</tr>
+<tr><td>Var</td><td>16,700</td>
+<td class="best">14.99</td>
+<td>15.09</td>
+<td>69.38</td>
+<td class="best">72.14</td>
+<td>5.52</td>
+<td class="best">4.71</td>
+</tr>
+<tr><td>La Réunion</td><td>115,755</td>
+<td class="best">59.89</td>
+<td>60.07</td>
+<td>83.57</td>
+<td class="best">84.49</td>
+<td>11.01</td>
+<td class="best">9.88</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2015allprior"><h2>2016–19 · All pairs · 12 months earlier</h2><p>Use the previous year’s same calendar month on the matched panel. The roster reflects full-window availability.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:2.991936%"></i></span><strong>+0.90</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:5.683564%"></i></span><strong>+1.71</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:2.142257%"></i></span><strong>+0.64</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:1.477046%"></i></span><strong>+0.44</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:1.837214%"></i></span><strong>+0.55</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>16,823</td>
+<td class="best">49.05</td>
+<td>49.07</td>
+<td>55.39</td>
+<td class="best">56.29</td>
+<td>10.37</td>
+<td class="best">10.13</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>6,510</td>
+<td class="best">42.47</td>
+<td>42.61</td>
+<td>65.84</td>
+<td class="best">67.54</td>
+<td>6.59</td>
+<td class="best">6.11</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>35,321</td>
+<td class="best">60.62</td>
+<td>60.64</td>
+<td>61.85</td>
+<td class="best">62.49</td>
+<td>11.03</td>
+<td class="best">10.82</td>
+</tr>
+<tr><td>Var</td><td>16,700</td>
+<td class="best">66.58</td>
+<td>66.60</td>
+<td>56.49</td>
+<td class="best">56.93</td>
+<td>12.82</td>
+<td class="best">12.66</td>
+</tr>
+<tr><td>La Réunion</td><td>115,755</td>
+<td>179.63</td>
+<td class="best">179.62</td>
+<td>72.49</td>
+<td class="best">73.04</td>
+<td>29.40</td>
+<td class="best">28.63</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2015allrolling"><h2>2016–19 · All pairs · Earlier network</h2><p>Construct the entire donor network twelve months earlier. Restrict scoring to targets with a current observation and matching catalog location.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:2.774275%"></i></span><strong>+0.83</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:2.416806%"></i></span><strong>+0.73</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:1.315266%"></i></span><strong>+0.39</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:1.552962%"></i></span><strong>+0.47</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:1.601719%"></i></span><strong>+0.48</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>27,755</td>
+<td>51.04</td>
+<td>51.04</td>
+<td>60.39</td>
+<td class="best">61.23</td>
+<td>8.48</td>
+<td class="best">8.27</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>17,930</td>
+<td class="best">43.45</td>
+<td>43.50</td>
+<td>65.73</td>
+<td class="best">66.46</td>
+<td>6.65</td>
+<td class="best">6.40</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>57,783</td>
+<td class="best">62.74</td>
+<td>62.75</td>
+<td>63.55</td>
+<td class="best">63.94</td>
+<td>10.46</td>
+<td class="best">10.30</td>
+</tr>
+<tr><td>Var</td><td>34,021</td>
+<td class="best">65.70</td>
+<td>65.73</td>
+<td>55.83</td>
+<td class="best">56.30</td>
+<td>12.17</td>
+<td class="best">12.00</td>
+</tr>
+<tr><td>La Réunion</td><td>147,966</td>
+<td>175.00</td>
+<td class="best">174.98</td>
+<td>72.70</td>
+<td class="best">73.18</td>
+<td>28.25</td>
+<td class="best">27.63</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2015allswap"><h2>2016–19 · All pairs · Third station</h2><p>Drop the same third site from each separate estimate, then average over every such site. Point errors agree for all pairs, with no such guarantee for a subgroup.</p>
+<h3>Joint advantage in correct ordering, percentage points over exchange estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:9.685153%"></i></span><strong>+2.91</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:15.845707%"></i></span><strong>+4.75</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:6.400628%"></i></span><strong>+1.92</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:10.023952%"></i></span><strong>+3.01</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:3.309093%"></i></span><strong>+0.99</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>16,823</td>
+<td>13.52</td>
+<td>13.52</td>
+<td>67.24</td>
+<td class="best">70.15</td>
+<td>5.50</td>
+<td class="best">4.79</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>6,510</td>
+<td>14.19</td>
+<td>14.19</td>
+<td>69.21</td>
+<td class="best">73.96</td>
+<td>5.39</td>
+<td class="best">4.12</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>35,321</td>
+<td>17.31</td>
+<td>17.31</td>
+<td>73.52</td>
+<td class="best">75.44</td>
+<td>5.83</td>
+<td class="best">5.23</td>
+</tr>
+<tr><td>Var</td><td>16,700</td>
+<td>15.09</td>
+<td>15.09</td>
+<td>69.14</td>
+<td class="best">72.14</td>
+<td>5.60</td>
+<td class="best">4.71</td>
+</tr>
+<tr><td>La Réunion</td><td>115,755</td>
+<td>60.07</td>
+<td>60.07</td>
+<td>83.50</td>
+<td class="best">84.49</td>
+<td>11.09</td>
+<td class="best">9.88</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2015mutualsame"><h2>2016–19 · Mutual neighbours · Same month</h2><p>Each estimate can use observations from the same month. The matched panel fixes the eligible stations.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:73.977372%"></i></span><strong>+22.19</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:71.884058%"></i></span><strong>+21.57</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:66.371681%"></i></span><strong>+19.91</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:67.913386%"></i></span><strong>+20.37</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:61.328996%"></i></span><strong>+18.40</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>1,915</td>
+<td class="best">12.33</td>
+<td>12.71</td>
+<td>38.43</td>
+<td class="best">60.63</td>
+<td>11.03</td>
+<td class="best">5.88</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,150</td>
+<td class="best">13.00</td>
+<td>14.47</td>
+<td>38.96</td>
+<td class="best">60.52</td>
+<td>10.68</td>
+<td class="best">5.13</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>2,712</td>
+<td class="best">16.32</td>
+<td>18.19</td>
+<td>40.60</td>
+<td class="best">60.51</td>
+<td>13.63</td>
+<td class="best">7.87</td>
+</tr>
+<tr><td>Var</td><td>2,032</td>
+<td class="best">14.81</td>
+<td>15.46</td>
+<td>41.39</td>
+<td class="best">61.76</td>
+<td>11.88</td>
+<td class="best">6.11</td>
+</tr>
+<tr><td>La Réunion</td><td>5,533</td>
+<td class="best">57.76</td>
+<td>61.23</td>
+<td>51.29</td>
+<td class="best">69.69</td>
+<td>40.38</td>
+<td class="best">18.51</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2015mutualprior"><h2>2016–19 · Mutual neighbours · 12 months earlier</h2><p>Use the previous year’s same calendar month on the matched panel. The roster reflects full-window availability.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:29.068755%"></i></span><strong>+8.72</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:33.913043%"></i></span><strong>+10.17</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:29.375615%"></i></span><strong>+8.81</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:10.826772%"></i></span><strong>+3.25</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:36.809446%"></i></span><strong>+11.04</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>1,915</td>
+<td class="best">49.91</td>
+<td>49.95</td>
+<td>43.29</td>
+<td class="best">52.01</td>
+<td>10.20</td>
+<td class="best">7.89</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,150</td>
+<td class="best">41.87</td>
+<td>42.60</td>
+<td>46.26</td>
+<td class="best">56.43</td>
+<td>8.95</td>
+<td class="best">5.58</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>2,712</td>
+<td class="best">59.64</td>
+<td>59.79</td>
+<td>46.98</td>
+<td class="best">55.79</td>
+<td>12.86</td>
+<td class="best">10.01</td>
+</tr>
+<tr><td>Var</td><td>2,032</td>
+<td class="best">66.73</td>
+<td>66.90</td>
+<td>51.28</td>
+<td class="best">54.53</td>
+<td>9.99</td>
+<td class="best">8.96</td>
+</tr>
+<tr><td>La Réunion</td><td>5,533</td>
+<td>179.29</td>
+<td class="best">178.94</td>
+<td>52.21</td>
+<td class="best">63.26</td>
+<td>41.98</td>
+<td class="best">26.93</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2015mutualrolling"><h2>2016–19 · Mutual neighbours · Earlier network</h2><p>Construct the entire donor network twelve months earlier. Restrict scoring to targets with a current observation and matching catalog location.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:30.930801%"></i></span><strong>+9.28</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:21.006081%"></i></span><strong>+6.30</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:22.621133%"></i></span><strong>+6.79</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:16.264490%"></i></span><strong>+4.88</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:36.981758%"></i></span><strong>+11.09</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>2,317</td>
+<td>51.45</td>
+<td class="best">51.44</td>
+<td>48.99</td>
+<td class="best">58.26</td>
+<td>8.99</td>
+<td class="best">6.75</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,809</td>
+<td class="best">42.46</td>
+<td>42.87</td>
+<td>51.24</td>
+<td class="best">57.55</td>
+<td>7.77</td>
+<td class="best">5.74</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>3,426</td>
+<td class="best">61.71</td>
+<td>61.92</td>
+<td>47.24</td>
+<td class="best">54.03</td>
+<td>11.82</td>
+<td class="best">9.22</td>
+</tr>
+<tr><td>Var</td><td>2,818</td>
+<td class="best">66.83</td>
+<td>67.24</td>
+<td>50.00</td>
+<td class="best">54.88</td>
+<td>10.00</td>
+<td class="best">8.30</td>
+</tr>
+<tr><td>La Réunion</td><td>6,030</td>
+<td>176.89</td>
+<td class="best">176.53</td>
+<td>51.14</td>
+<td class="best">62.24</td>
+<td>39.28</td>
+<td class="best">25.53</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2015mutualswap"><h2>2016–19 · Mutual neighbours · Third station</h2><p>Drop the same third site from each separate estimate, then average over every such site. Point errors agree for all pairs, with no such guarantee for a subgroup.</p>
+<h3>Joint advantage in correct ordering, percentage points over exchange estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:76.121845%"></i></span><strong>+22.84</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:73.410628%"></i></span><strong>+22.02</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:67.205480%"></i></span><strong>+20.16</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:69.934383%"></i></span><strong>+20.98</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:62.180394%"></i></span><strong>+18.65</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>1,915</td>
+<td class="best">12.38</td>
+<td>12.71</td>
+<td>37.79</td>
+<td class="best">60.63</td>
+<td>11.18</td>
+<td class="best">5.88</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,150</td>
+<td class="best">13.02</td>
+<td>14.47</td>
+<td>38.50</td>
+<td class="best">60.52</td>
+<td>10.68</td>
+<td class="best">5.13</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>2,712</td>
+<td class="best">16.43</td>
+<td>18.19</td>
+<td>40.35</td>
+<td class="best">60.51</td>
+<td>13.71</td>
+<td class="best">7.87</td>
+</tr>
+<tr><td>Var</td><td>2,032</td>
+<td class="best">14.87</td>
+<td>15.46</td>
+<td>40.78</td>
+<td class="best">61.76</td>
+<td>12.07</td>
+<td class="best">6.11</td>
+</tr>
+<tr><td>La Réunion</td><td>5,533</td>
+<td class="best">57.89</td>
+<td>61.23</td>
+<td>51.04</td>
+<td class="best">69.69</td>
+<td>40.72</td>
+<td class="best">18.51</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2010allsame"><h2>2011–14 · All pairs · Same month</h2><p>Each estimate can use observations from the same month. The matched panel fixes the eligible stations.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:7.352698%"></i></span><strong>+2.21</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:11.419294%"></i></span><strong>+3.43</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:5.068244%"></i></span><strong>+1.52</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:7.376617%"></i></span><strong>+2.21</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:3.509426%"></i></span><strong>+1.05</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>30,193</td>
+<td class="best">13.94</td>
+<td>13.97</td>
+<td>70.48</td>
+<td class="best">72.68</td>
+<td>4.83</td>
+<td class="best">4.24</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>12,114</td>
+<td>13.64</td>
+<td class="best">13.63</td>
+<td>68.01</td>
+<td class="best">71.44</td>
+<td>5.20</td>
+<td class="best">4.37</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>43,276</td>
+<td class="best">17.04</td>
+<td>17.13</td>
+<td>72.39</td>
+<td class="best">73.91</td>
+<td>5.50</td>
+<td class="best">5.05</td>
+</tr>
+<tr><td>Var</td><td>25,260</td>
+<td class="best">16.06</td>
+<td>16.22</td>
+<td>74.57</td>
+<td class="best">76.79</td>
+<td>4.78</td>
+<td class="best">4.12</td>
+</tr>
+<tr><td>La Réunion</td><td>96,502</td>
+<td class="best">54.28</td>
+<td>54.42</td>
+<td>84.19</td>
+<td class="best">85.24</td>
+<td>9.62</td>
+<td class="best">8.33</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2010allprior"><h2>2011–14 · All pairs · 12 months earlier</h2><p>Use the previous year’s same calendar month on the matched panel. The roster reflects full-window availability.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:3.521788%"></i></span><strong>+1.06</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:5.558307%"></i></span><strong>+1.67</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:2.303047%"></i></span><strong>+0.69</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:1.642914%"></i></span><strong>+0.49</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:2.146760%"></i></span><strong>+0.64</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>30,193</td>
+<td>52.24</td>
+<td>52.24</td>
+<td>59.14</td>
+<td class="best">60.20</td>
+<td>9.16</td>
+<td class="best">8.85</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>12,114</td>
+<td>42.70</td>
+<td class="best">42.65</td>
+<td>61.35</td>
+<td class="best">63.02</td>
+<td>7.17</td>
+<td class="best">6.73</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>43,276</td>
+<td class="best">70.70</td>
+<td>70.72</td>
+<td>60.07</td>
+<td class="best">60.76</td>
+<td>10.27</td>
+<td class="best">10.03</td>
+</tr>
+<tr><td>Var</td><td>25,260</td>
+<td>77.45</td>
+<td>77.45</td>
+<td>59.05</td>
+<td class="best">59.54</td>
+<td>12.26</td>
+<td class="best">12.05</td>
+</tr>
+<tr><td>La Réunion</td><td>96,502</td>
+<td class="best">120.35</td>
+<td>120.36</td>
+<td>76.64</td>
+<td class="best">77.29</td>
+<td>19.94</td>
+<td class="best">19.05</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2010allrolling"><h2>2011–14 · All pairs · Earlier network</h2><p>Construct the entire donor network twelve months earlier. Restrict scoring to targets with a current observation and matching catalog location.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:2.183361%"></i></span><strong>+0.66</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:2.938296%"></i></span><strong>+0.88</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:1.822306%"></i></span><strong>+0.55</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:1.084952%"></i></span><strong>+0.33</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:1.308219%"></i></span><strong>+0.39</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>48,091</td>
+<td>51.70</td>
+<td>51.70</td>
+<td>61.88</td>
+<td class="best">62.54</td>
+<td>8.16</td>
+<td class="best">7.99</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>18,378</td>
+<td class="best">41.76</td>
+<td>41.80</td>
+<td>62.68</td>
+<td class="best">63.57</td>
+<td>6.65</td>
+<td class="best">6.44</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>60,546</td>
+<td>70.70</td>
+<td class="best">70.69</td>
+<td>60.68</td>
+<td class="best">61.23</td>
+<td>9.78</td>
+<td class="best">9.61</td>
+</tr>
+<tr><td>Var</td><td>38,865</td>
+<td class="best">77.61</td>
+<td>77.62</td>
+<td>58.60</td>
+<td class="best">58.92</td>
+<td>12.17</td>
+<td class="best">12.02</td>
+</tr>
+<tr><td>La Réunion</td><td>156,192</td>
+<td class="best">118.50</td>
+<td>118.54</td>
+<td>76.20</td>
+<td class="best">76.59</td>
+<td>20.07</td>
+<td class="best">19.65</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2010allswap"><h2>2011–14 · All pairs · Third station</h2><p>Drop the same third site from each separate estimate, then average over every such site. Point errors agree for all pairs, with no such guarantee for a subgroup.</p>
+<h3>Joint advantage in correct ordering, percentage points over exchange estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:7.980034%"></i></span><strong>+2.39</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:12.073136%"></i></span><strong>+3.62</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:5.698534%"></i></span><strong>+1.71</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:8.373134%"></i></span><strong>+2.51</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:3.830385%"></i></span><strong>+1.15</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>30,193</td>
+<td>13.97</td>
+<td>13.97</td>
+<td>70.29</td>
+<td class="best">72.68</td>
+<td>4.88</td>
+<td class="best">4.24</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>12,114</td>
+<td>13.63</td>
+<td>13.63</td>
+<td>67.82</td>
+<td class="best">71.44</td>
+<td>5.25</td>
+<td class="best">4.37</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>43,276</td>
+<td>17.13</td>
+<td>17.13</td>
+<td>72.20</td>
+<td class="best">73.91</td>
+<td>5.57</td>
+<td class="best">5.05</td>
+</tr>
+<tr><td>Var</td><td>25,260</td>
+<td>16.22</td>
+<td>16.22</td>
+<td>74.27</td>
+<td class="best">76.79</td>
+<td>4.90</td>
+<td class="best">4.12</td>
+</tr>
+<tr><td>La Réunion</td><td>96,502</td>
+<td>54.42</td>
+<td>54.42</td>
+<td>84.09</td>
+<td class="best">85.24</td>
+<td>9.69</td>
+<td class="best">8.33</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2010mutualsame"><h2>2011–14 · Mutual neighbours · Same month</h2><p>Each estimate can use observations from the same month. The matched panel fixes the eligible stations.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:72.526417%"></i></span><strong>+21.76</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:83.768494%"></i></span><strong>+25.13</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:66.988210%"></i></span><strong>+20.10</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:72.215252%"></i></span><strong>+21.66</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:67.097732%"></i></span><strong>+20.13</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>2,776</td>
+<td class="best">13.22</td>
+<td>13.55</td>
+<td>42.11</td>
+<td class="best">63.87</td>
+<td>11.00</td>
+<td class="best">5.45</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,532</td>
+<td>12.64</td>
+<td class="best">12.57</td>
+<td>41.19</td>
+<td class="best">66.32</td>
+<td>9.84</td>
+<td class="best">3.95</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>3,110</td>
+<td class="best">16.18</td>
+<td>17.24</td>
+<td>38.68</td>
+<td class="best">58.78</td>
+<td>13.07</td>
+<td class="best">7.31</td>
+</tr>
+<tr><td>Var</td><td>2,391</td>
+<td class="best">15.73</td>
+<td>17.33</td>
+<td>45.75</td>
+<td class="best">67.42</td>
+<td>11.48</td>
+<td class="best">5.22</td>
+</tr>
+<tr><td>La Réunion</td><td>4,717</td>
+<td class="best">47.07</td>
+<td>49.63</td>
+<td>51.73</td>
+<td class="best">71.86</td>
+<td>33.99</td>
+<td class="best">11.08</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2010mutualprior"><h2>2011–14 · Mutual neighbours · 12 months earlier</h2><p>Use the previous year’s same calendar month on the matched panel. The roster reflects full-window availability.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:34.462056%"></i></span><strong>+10.34</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:42.645779%"></i></span><strong>+12.79</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:30.868167%"></i></span><strong>+9.26</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:16.241461%"></i></span><strong>+4.87</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:39.926507%"></i></span><strong>+11.98</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>2,776</td>
+<td>52.67</td>
+<td>52.67</td>
+<td>46.04</td>
+<td class="best">56.38</td>
+<td>10.11</td>
+<td class="best">7.20</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,532</td>
+<td>42.54</td>
+<td class="best">42.30</td>
+<td>50.13</td>
+<td class="best">62.92</td>
+<td>7.85</td>
+<td class="best">4.55</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>3,110</td>
+<td class="best">71.19</td>
+<td>71.34</td>
+<td>44.31</td>
+<td class="best">53.57</td>
+<td>12.32</td>
+<td class="best">9.20</td>
+</tr>
+<tr><td>Var</td><td>2,391</td>
+<td class="best">77.82</td>
+<td>77.98</td>
+<td>51.40</td>
+<td class="best">56.27</td>
+<td>10.64</td>
+<td class="best">8.84</td>
+</tr>
+<tr><td>La Réunion</td><td>4,717</td>
+<td>115.11</td>
+<td class="best">114.85</td>
+<td>55.53</td>
+<td class="best">67.51</td>
+<td>31.45</td>
+<td class="best">16.52</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2010mutualrolling"><h2>2011–14 · Mutual neighbours · Earlier network</h2><p>Construct the entire donor network twelve months earlier. Restrict scoring to targets with a current observation and matching catalog location.</p>
+<h3>Joint advantage in correct ordering, percentage points over separate estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:33.573141%"></i></span><strong>+10.07</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:25.282410%"></i></span><strong>+7.58</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:30.404153%"></i></span><strong>+9.12</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:13.204126%"></i></span><strong>+3.96</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:35.173069%"></i></span><strong>+10.55</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th><th>Separate</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>3,197</td>
+<td class="best">53.17</td>
+<td>53.22</td>
+<td>49.14</td>
+<td class="best">59.21</td>
+<td>8.58</td>
+<td class="best">6.00</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,859</td>
+<td class="best">41.81</td>
+<td>42.16</td>
+<td>50.08</td>
+<td class="best">57.67</td>
+<td>7.14</td>
+<td class="best">5.46</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>3,596</td>
+<td>70.68</td>
+<td class="best">70.60</td>
+<td>45.80</td>
+<td class="best">54.92</td>
+<td>11.40</td>
+<td class="best">8.59</td>
+</tr>
+<tr><td>Var</td><td>2,941</td>
+<td class="best">78.14</td>
+<td>78.34</td>
+<td>50.63</td>
+<td class="best">54.59</td>
+<td>10.58</td>
+<td class="best">9.01</td>
+</tr>
+<tr><td>La Réunion</td><td>5,961</td>
+<td class="best">117.78</td>
+<td>118.27</td>
+<td>54.46</td>
+<td class="best">65.01</td>
+<td>31.84</td>
+<td class="best">20.96</td>
+</tr>
+</tbody></table></div></section>
+<section id="v2010mutualswap"><h2>2011–14 · Mutual neighbours · Third station</h2><p>Drop the same third site from each separate estimate, then average over every such site. Point errors agree for all pairs, with no such guarantee for a subgroup.</p>
+<h3>Joint advantage in correct ordering, percentage points over exchange estimates</h3>
+<div class="ruler"><span>Finistère</span><span class="bar"><i style="width:74.027378%"></i></span><strong>+22.21</strong></div>
+<div class="ruler"><span>Bas-Rhin</span><span class="bar"><i style="width:85.229392%"></i></span><strong>+25.57</strong></div>
+<div class="ruler"><span>Haute-Savoie</span><span class="bar"><i style="width:68.692652%"></i></span><strong>+20.61</strong></div>
+<div class="ruler"><span>Var</span><span class="bar"><i style="width:73.793752%"></i></span><strong>+22.14</strong></div>
+<div class="ruler"><span>La Réunion</span><span class="bar"><i style="width:68.254609%"></i></span><strong>+20.48</strong></div>
+<p><small>Each bar runs from 0 to 30 points. Bold numbers in the table indicate a better score at the displayed precision.</small></p>
+<div class="table"><table><thead><tr><th>Department</th><th>Unequal</th><th colspan="2">MAE · mm</th><th colspan="2">Order · %</th><th colspan="2">Selection loss · mm</th></tr>
+<tr><th></th><th>Pair-months</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th><th>Exchange</th><th>Joint</th></tr></thead><tbody>
+<tr><td>Finistère</td><td>2,776</td>
+<td class="best">13.24</td>
+<td>13.55</td>
+<td>41.66</td>
+<td class="best">63.87</td>
+<td>11.10</td>
+<td class="best">5.45</td>
+</tr>
+<tr><td>Bas-Rhin</td><td>1,532</td>
+<td>12.62</td>
+<td class="best">12.57</td>
+<td>40.75</td>
+<td class="best">66.32</td>
+<td>9.99</td>
+<td class="best">3.95</td>
+</tr>
+<tr><td>Haute-Savoie</td><td>3,110</td>
+<td class="best">16.26</td>
+<td>17.24</td>
+<td>38.17</td>
+<td class="best">58.78</td>
+<td>13.24</td>
+<td class="best">7.31</td>
+</tr>
+<tr><td>Var</td><td>2,391</td>
+<td class="best">15.84</td>
+<td>17.33</td>
+<td>45.28</td>
+<td class="best">67.42</td>
+<td>11.68</td>
+<td class="best">5.22</td>
+</tr>
+<tr><td>La Réunion</td><td>4,717</td>
+<td class="best">47.22</td>
+<td>49.63</td>
+<td>51.38</td>
+<td class="best">71.86</td>
+<td>34.29</td>
+<td class="best">11.08</td>
+</tr>
+</tbody></table></div></section>
+<footer><small>Mutual pairs can each use the other station when estimated separately. Correct ordering excludes equal observations and credits predicted ties by half. MAE averages the two absolute errors. Selection loss measures how much more precipitation was recorded when the wetter site was mistakenly selected as the drier one. Each pair-month counts once for both of these losses. The comparisons reuse stations and dates.</small>
+<p><small>Source · Météo-France monthly observations, Open Licence 2.0. Catalog updates 2 November and 2 December 2026. Analysis and figure by Ran Baixin with OpenAI Codex, 2026. See the accompanying report for dated site checks and limits.</small></p></footer></main></html>

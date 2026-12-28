@@ -1,0 +1,98 @@
+Mon Dec 28 08:52:01 UTC 2026
+Mon Dec 28 08:52:01 UTC 2026
+Verified inputs and designs.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Source SHA-256 3ef820ac9f76e6f5353034d41244210864c359c345b64712453d2c9bd44d28c4
+'Paired.rank_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.distinct_credit' depends on axioms: [propext, Quot.sound]
+'Paired.potentials' depends on axioms: [propext, Quot.sound]
+'Paired.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.score_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.reverse' depends on axioms: [propext, Quot.sound]
+'Paired.opposite' depends on axioms: [propext, Quot.sound]
+'Paired.half_cap' depends on axioms: [propext, Quot.sound]
+'Paired.shortfall' depends on axioms: [propext, Quot.sound]
+'Paired.inactive' depends on axioms: [propext, Quot.sound]
+Axiom reports checked 12
+Kernel replay passed.
+child_elapsed 10.429 rss_KiB 544300
+later order blocks 1107568 partitions 16613520 integer totals agree
+later shortfall blocks 1107568 partitions 16613520 integer totals agree
+roster order blocks 906192 partitions 13592880 integer totals agree
+roster shortfall blocks 906192 partitions 13592880 integer totals agree
+child_elapsed 3.891 rss_KiB 128728
+(0, 1, 2, 3, 4, 5) order pair lower, common interval, pair upper 31/150 43/150 47/150 19/50
+  five, ten-round vertices 43/150 43/150 43/150 47/150 47/150 47/150 23/75 23/75 23/75 22/75 22/75 22/75
+(0, 1, 2, 3, 4, 5) shortfall pair lower, common interval, pair upper 241/150 259/150 271/150 293/150
+  five, ten-round vertices 271/150 271/150 271/150 259/150 259/150 263/150 263/150 263/150 263/150 269/150 269/150 89/50
+(0, 1, 3, 7, 15, 31) order pair lower, common interval, pair upper 7/30 43/150 47/150 53/150
+  five, ten-round vertices 43/150 43/150 43/150 47/150 47/150 47/150 23/75 23/75 23/75 22/75 22/75 22/75
+(0, 1, 3, 7, 15, 31) shortfall pair lower, common interval, pair upper 1607/150 65/6 1637/150 111/10
+  five, ten-round vertices 1637/150 1637/150 543/50 65/6 543/50 65/6 1627/150 1627/150 1631/150 1633/150 1631/150 1633/150
+(1, 2, 3, 6, 8, 9) order pair lower, common interval, pair upper 16/75 43/150 47/150 59/150
+  five, ten-round vertices 43/150 43/150 43/150 47/150 47/150 47/150 23/75 23/75 23/75 22/75 22/75 22/75
+(1, 2, 3, 6, 8, 9) shortfall pair lower, common interval, pair upper 69/25 461/150 473/150 17/5
+  five, ten-round vertices 473/150 473/150 469/150 461/150 461/150 461/150 463/150 463/150 31/10 469/150 469/150 469/150
+child_elapsed 0.095 rss_KiB 12548
+month 12 12 exact cell identities verified
+station_month 396 396 exact cell identities verified
+date 564 555 exact cell identities verified
+pilot 33 individual, partner and joint rows validated
+pilot six distinct observations 25960603 of 39872448 block-dates
+later 33 individual, partner and joint rows validated
+later six distinct observations 36422012 of 53163264 block-dates
+roster 33 individual, partner and joint rows validated
+roster six distinct observations 8383026 of 10874304 block-dates
+child_elapsed 8.221 rss_KiB 42336
+15 matchings, six resolutions and their six complements checked.
+Edge-equation rank, bases checked, vertices 10 3003 12
+Roster, unique blocks, weighted blocks, pair count 32 592 15872 480
+Roster, unique blocks, weighted blocks, pair count 33 825 10560 300
+pilot mean same order 0.2671985435 0.2852757803 0.2885392565 0.2917603204 0.3104137224
+pilot mean same shortfall 82.9420484796 85.4892039843 85.7306243687 85.9831685957 88.2786521815
+pilot mean previous order 0.4074548169 0.4210984186 0.4265508045 0.4319005514 0.4456706721
+pilot mean previous shortfall 69.8679240758 72.0664896359 72.9284015853 73.7915947671 75.9247313500
+pilot idw4 same order 0.7358493134 0.7360609655 0.7363592454 0.7366630462 0.7368690595
+pilot idw4 same shortfall 15.0687075091 15.0859940201 15.1178263714 15.1483745090 15.1638065902
+pilot idw4 previous order 0.6330584062 0.6332534124 0.6335181509 0.6338023304 0.6339910737
+pilot idw4 previous shortfall 23.8317662914 23.8530703037 23.8896175645 23.9263454160 23.9471460438
+later mean same order 0.2710072529 0.2871420790 0.2899972914 0.2927963164 0.3098673408
+later mean same shortfall 92.3014171007 94.7945615793 95.0285015081 95.2763026883 97.5201322469
+later mean previous order 0.4154217076 0.4269459342 0.4314257905 0.4358994899 0.4474277417
+later mean previous shortfall 77.8664562947 80.1202417929 80.9956730499 81.8684281487 84.0840859441
+later idw4 same order 0.7389977128 0.7392054893 0.7394702861 0.7397268569 0.7399377332
+later idw4 same shortfall 15.4512380840 15.4692057029 15.4963210403 15.5241042456 15.5409116556
+later idw4 previous order 0.6278658812 0.6280494463 0.6283074365 0.6285458950 0.6287241483
+later idw4 previous shortfall 25.2746427557 25.2999319892 25.3370522149 25.3740638152 25.4013037405
+roster mean same order 0.2618016566 0.2891471592 0.2943978603 0.2997535662 0.3267648135
+roster mean same shortfall 90.2903130250 93.3923017473 93.7677031063 94.1647170419 97.0997813060
+roster mean previous order 0.4038811037 0.4261013701 0.4354349549 0.4447077313 0.4671687546
+roster mean previous shortfall 72.3713799283 75.5595160590 77.0541701202 78.5482132056 81.6865109067
+roster idw4 same order 0.7160521824 0.7163542429 0.7168421828 0.7172983723 0.7176118630
+roster idw4 same shortfall 20.5076568100 20.5286307124 20.5850642174 20.6403851647 20.6621473174
+roster idw4 previous order 0.5906796361 0.5909490063 0.5914127398 0.5918586930 0.5921205956
+roster idw4 previous shortfall 35.3388617972 35.3619861671 35.4063481229 35.4507313368 35.4738385557
+bounds.csv 24 94f8f80eacb9a3b3ebeec4d16ba6e11f90a3ca06133e20d8006efba6ec0a008a
+exact.csv 24 90f07fa33e883b109c4a75e2d3927aeeb38c2ee6706b2c30f32f4fff217a6ee6
+blocks.csv 24 ee80959e825016ff63dd7a7b2394b1bbd459f4a073b7eb2bbaea7876dc6772fd
+controls.csv 12 085eb0710d98154e35976bf6326d2008e8850150392b2112664d8003d0cb10e0
+child_elapsed 29.441 rss_KiB 68320
+Sparse four-site terms, blocks touched 2997 625941
+Roster, unique blocks, weighted blocks, pair count 33 825 10560 300
+later order 1107568 0.7392618387 0.7395390693 0.7398101852 0.7392618483 0.7398101812
+later shortfall 1107568 15.4769185914 15.5065376972 15.5365657705 15.4769188579 15.5365654234
+Sparse four-site terms, blocks touched 1960 425061
+Roster, unique blocks, weighted blocks, pair count 32 592 15872 480
+roster order 906192 0.7162668463 0.7167546183 0.7172569141 0.7162668830 0.7172569041
+roster shortfall 906192 20.5238793293 20.5856969936 20.6447547601 20.5238819471 20.6447532618
+complete.csv 4 96cba1042d8e3af1f90913a5211b9faa3fe2a5ae3ede40063458a4586003ceaa
+child_elapsed 12.42 rss_KiB 241188
+Proof and every numerical check passed.
+Mon Dec 28 08:53:06 UTC 2026
+
+real	1m5.238s
+user	0m0.266s
+sys	0m0.073s
+Mon Dec 28 08:53:06 UTC 2026

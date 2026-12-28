@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying technical report and include the source revision."
+type: software
+title: "When separately hidden stations rank worse in pairs"
+version: 1.0.0
+date-released: 2026-12-28
+authors:
+  - family-names: Ran
+    given-names: Baixin
+repository-code: "https://github.com/Ranbaixin/rain-pair-audit"
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "When separately hidden stations rank worse in pairs"
+  authors:
+    - family-names: Ran
+      given-names: Baixin
+  doi: 10.5281/zenodo.25714405
+  year: 2026

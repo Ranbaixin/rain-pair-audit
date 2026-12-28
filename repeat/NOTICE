@@ -1,0 +1,27 @@
+Two missing precipitation stations — an external test in France
+Ran Baixin, 2026, with OpenAI Codex (GPT-6).
+Codex assisted with source review, design, implementation,
+experiments, independent numerical checks, graphics and writing.
+Part of the same paired-station study as the Bangladesh analysis.
+
+Original software is under Apache-2.0. Original text, analyses and
+graphics are under CC BY 4.0. Rights in the inputs are unchanged.
+
+Source and attribution
+Météo-France, Données climatologiques de base — mensuelles.
+https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-mensuelles
+Catalog resource updates on 2 November 2026 for Finistère and
+2 December 2026 for Bas-Rhin, Haute-Savoie, Var and La Réunion.
+The file server indicated 2 December 2026 for all five extracts.
+Météo-France, Informations sur les stations (métadonnées).
+https://www.data.gouv.fr/datasets/informations-sur-les-stations-metadonnees
+Station history file last updated 28 December 2026.
+Retrieved 28 December 2026. Both catalogs list Licence Ouverte 2.0.
+https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf
+
+Changes
+We restricted calendar periods and quality codes, matched station
+metadata, constructed donor sets, compared separate and shared
+omissions and aggregated the outcomes. No original station records,
+locations, identities, masks or individual predictions are included.
+The analysis has not been reviewed or endorsed by Météo-France.

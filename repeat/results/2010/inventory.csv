@@ -1,0 +1,7 @@
+department,start,check,rows,ids,absent_keys,duplicate_rows,with_est,both_values,eligible_with_est,absent_or_negative,q9,q2,partial,eligible_q0,eligible_q1,eligible_zero,changed_location,complete,stable,roster,equal_vectors,monthly_colocations
+29,2010,original,2827,50,173,0,1,0,0,64,10,0,0,0,2753,0,0,36,36,36,0,0
+67,2010,original,1776,35,324,0,5,3,0,2,1,0,7,0,1766,0,0,23,23,23,0,0
+74,2010,original,3920,74,520,0,0,0,0,391,283,7,151,0,3088,1,0,43,43,43,0,0
+83,2010,original,2506,45,194,0,3,3,0,0,7,0,7,0,2492,23,0,33,33,33,0,0
+974,2010,original,5166,96,594,0,71,2,0,69,33,3,4,0,5057,44,0,64,64,64,0,0
+974,2010,no_est,5166,96,594,0,71,2,0,69,33,3,4,0,5057,44,0,64,64,64,0,0

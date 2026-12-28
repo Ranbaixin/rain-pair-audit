@@ -1,0 +1,13 @@
+phase,network,n,k,mutual_pairs,cut_ties,changed_gauges,nearby_pairs
+roster,bmd,32,1,12,0,3,89
+roster,bmd,32,4,42,0,3,89
+roster,bmd,32,8,92,0,3,89
+roster,unambiguous,29,1,11,0,0,64
+roster,unambiguous,29,4,40,0,0,64
+roster,unambiguous,29,8,82,0,0,64
+roster,common_bmd,31,1,11,0,3,88
+roster,common_bmd,31,4,41,0,3,88
+roster,common_bmd,31,8,90,0,3,88
+roster,common_isd,31,1,9,0,3,86
+roster,common_isd,31,4,40,0,3,86
+roster,common_isd,31,8,90,0,3,86
